@@ -1,0 +1,21 @@
+{
+  "name": "Surface 26 \u2013 Reserve Collection",
+  "short_name": "Reserve Collection",
+  "start_url": "/reserve-collection/",
+  "scope": "/reserve-collection/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1B2A41",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
