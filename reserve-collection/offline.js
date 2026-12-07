@@ -3,6 +3,7 @@ if ('serviceWorker' in navigator) {
 
  (async () => {
  try {
+ await navigator.serviceWorker.register('/inspiration-offline.js',{scope:'/inspiration/'});
  await navigator.serviceWorker.register('/reserve-collection/sw.js');
  const reg = await navigator.serviceWorker.ready;
  const channel = new MessageChannel();

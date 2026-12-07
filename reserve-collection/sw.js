@@ -9,13 +9,14 @@ async function prepare(){
  const name=PREFIX+Date.now();
  try {
  const page=await fetch(ROOT,{cache:'reload'});if(!page.ok)throw Error('page');
- const html=await page.clone().text();
- const urls=new Set([ROOT+'offline.js',ROOT+'manifest.webmanifest',ROOT+'icon-192.png',ROOT+'icon-512.png','/fonts/jost-latin-300-normal.woff2','/fonts/jost-latin-400-normal.woff2']);
+ const inspiration=await fetch('/inspiration/',{cache:'reload'});if(!inspiration.ok)throw Error('inspiration');
+ const html=await page.clone().text()+' '+await inspiration.clone().text();
+ const urls=new Set([ROOT+'offline.js','/inspiration-offline.js',ROOT+'manifest.webmanifest',ROOT+'icon-192.png',ROOT+'icon-512.png','/fonts/jost-latin-300-normal.woff2','/fonts/jost-latin-400-normal.woff2']);
  for(const m of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g)) if(/\.(?:webp|png|jpe?g|svg|css|woff2)(?:\?[^" ]*)?$/i.test(m[1])) urls.add(m[1]);
- const c=await caches.open(name);await c.put(ROOT,page);await c.addAll([...urls].map(u=>new Request(u,{cache:'reload'})));
+ const c=await caches.open(name);await c.put(ROOT,page);await c.put("/inspiration/",inspiration);await c.addAll([...urls].map(u=>new Request(u,{cache:'reload'})));
  const meta=await caches.open(META);await meta.put(KEY,new Response(name));
  if(old&&old!==name)await caches.delete(old);return true;
- }catch(e){await caches.delete(name);return !!old;}
+ }catch(e){await caches.delete(name);return false;}
 }
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

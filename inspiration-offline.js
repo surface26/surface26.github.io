@@ -1,0 +1,3 @@
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return; if(e.request.mode==='navigate'&&!new URL(e.request.url).pathname.startsWith('/inspiration/'))return; e.respondWith((async()=>{try{return await fetch(e.request)}catch(err){const m=await caches.open('s26-reserve-meta');const x=await m.match('/reserve-collection/offline-current');const c=x?await caches.open(await x.text()):null;const hit=c&&await c.match(e.request.mode==='navigate'?'/inspiration/':e.request);return hit||Response.error();}})());});
